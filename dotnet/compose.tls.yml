@@ -4,18 +4,18 @@ services:
       ASPNETCORE_HTTPS_PORTS: 8443
       # https://learn.microsoft.com/aspnet/core/fundamentals/configuration/#environment-variables
       # Bash 不支援 `:` 做為階層式索引鍵分隔符號, 必須改用 `__`
-      Kestrel__Certificates__Default__Path: /run/secrets/dev.local.crt
-      Kestrel__Certificates__Default__KeyPath: /run/secrets/dev.local.key
+      Kestrel__Certificates__Default__Path: /run/secrets/dev.localhost.crt
+      Kestrel__Certificates__Default__KeyPath: /run/secrets/dev.localhost.key
       # 如果憑證需要密碼的話
       # Kestrel__Certificates__Default__Password: 'changeit'
     ports:
       - "127.0.0.1:8443:8443"
     secrets:
-      - dev.local.crt
-      - dev.local.key
+      - dev.localhost.crt
+      - dev.localhost.key
 
 secrets:
-  dev.local.crt:
+  dev.localhost.crt:
     external: true
-  dev.local.key:
+  dev.localhost.key:
     external: true

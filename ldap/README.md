@@ -31,25 +31,25 @@ podman-compose -f compose.yml -f compose.admin.yml up -d
 
 可透過 [mkcert](https://github.com/FiloSottile/mkcert) 建立本機開發用的 TLS 憑證
 
-以網域名稱 `ldap.dev.local` 為例
+以網域名稱 `ldap.dev.localhost` 為例
 
 ```sh
 # 安裝本機開發用的憑證簽發證書
 mkcert -install
 
 # 產生 TLS 憑證
-mkcert -cert-file ./cert.pem -key-file ./key.pem '*.dev.local' localhost
+mkcert -cert-file ./cert.pem -key-file ./key.pem '*.dev.localhost' localhost
 
 # 產生 Podman secrets
-podman secret create --replace dev.local.key ./key.pem
-podman secret create --replace dev.local.crt ./cert.pem
+podman secret create --replace dev.localhost.key ./key.pem
+podman secret create --replace dev.localhost.crt ./cert.pem
 podman secret create --replace dev.CA.crt "$(mkcert -CAROOT)/rootCA.pem"
 
 # 啟用 TLS 加密連線
 podman-compose -f compose.yml -f compose.tls.yml up -d
 
 # 確認已正確啟用
-curl -kvu 'cn=admin,dc=example,dc=org:admin' 'ldaps://ldap.dev.local/ou=users,dc=example,dc=org??sub'
+curl -kvu 'cn=admin,dc=example,dc=org:admin' 'ldaps://ldap.dev.localhost/ou=users,dc=example,dc=org??sub'
 ```
 
 ## 管理資料庫

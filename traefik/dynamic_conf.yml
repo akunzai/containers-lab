@@ -6,5 +6,5 @@ tls:
   stores:
     default:
       defaultCertificate:
-        certFile: /run/secrets/dev.local.crt
-        keyFile: /run/secrets/dev.local.key
+        certFile: /run/secrets/dev.localhost.crt
+        keyFile: /run/secrets/dev.localhost.key

@@ -24,18 +24,18 @@ npx open-cli http://localhost:15672
 
 可透過 [mkcert](https://github.com/FiloSottile/mkcert) 建立本機開發用的 TLS 憑證
 
-以網域名稱 `*.dev.local` 為例
+以網域名稱 `*.dev.localhost` 為例
 
 ```sh
 # 安裝本機開發用的憑證簽發證書
 mkcert -install
 
 # 產生 TLS 憑證
-mkcert -cert-file ./cert.pem -key-file ./key.pem '*.dev.local' localhost
+mkcert -cert-file ./cert.pem -key-file ./key.pem '*.dev.localhost' localhost
 
 # 產生 Podman secrets
-podman secret create --replace dev.local.key ./key.pem
-podman secret create --replace dev.local.crt ./cert.pem
+podman secret create --replace dev.localhost.key ./key.pem
+podman secret create --replace dev.localhost.crt ./cert.pem
 ```
 
 ```sh

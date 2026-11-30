@@ -22,18 +22,18 @@ podman-compose -f compose.yml -f compose.dbgate.yml up -d
 
 可透過 [mkcert](https://github.com/FiloSottile/mkcert) 建立本機開發用的 TLS 憑證
 
-以網域名稱 `*.dev.local` 為例
+以網域名稱 `*.dev.localhost` 為例
 
 ```sh
 # 安裝本機開發用的憑證簽發證書
 mkcert -install
 
 # 產生 TLS 憑證
-mkcert -cert-file ./cert.pem -key-file ./key.pem '*.dev.local' localhost
+mkcert -cert-file ./cert.pem -key-file ./key.pem '*.dev.localhost' localhost
 
 # 產生 Podman secrets
-podman secret create --replace dev.local.key ./key.pem
-podman secret create --replace dev.local.crt ./cert.pem
+podman secret create --replace dev.localhost.key ./key.pem
+podman secret create --replace dev.localhost.crt ./cert.pem
 ```
 
 > 如果 `mysql` 伺服器支援加密連線的話，用戶端預設會嘗試使用
@@ -51,7 +51,7 @@ podman-compose exec mysql mysql -p -e 'ALTER USER "alice"@"%" REQUIRE SSL;'
 podman-compose exec mysql mysql -p -e 'ALTER USER "alice"@"localhost" REQUIRE NONE;'
 
 # 測試用戶端加密連線
-mysql -h db.dev.local -u root -p -e 'SHOW STATUS LIKE "ssl_version";'
+mysql -h db.dev.localhost -u root -p -e 'SHOW STATUS LIKE "ssl_version";'
 ```
 
 ## 初始化資料庫

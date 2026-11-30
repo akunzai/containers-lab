@@ -23,4 +23,4 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.whoami.entrypoints=web"
-      - "traefik.http.routers.whoami.rule=Host(`www.dev.local`)"
+      - "traefik.http.routers.whoami.rule=Host(`www.dev.localhost`)"

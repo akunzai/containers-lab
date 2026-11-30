@@ -2,16 +2,16 @@ services:
   registry:
     environment:
       REGISTRY_HTTP_ADDR: 0.0.0.0:8443
-      REGISTRY_HTTP_TLS_CERTIFICATE: /run/secrets/dev.local.crt
-      REGISTRY_HTTP_TLS_KEY: /run/secrets/dev.local.key
+      REGISTRY_HTTP_TLS_CERTIFICATE: /run/secrets/dev.localhost.crt
+      REGISTRY_HTTP_TLS_KEY: /run/secrets/dev.localhost.key
     ports:
       - 127.0.0.1:8443:8443
     secrets:
-      - dev.local.crt
-      - dev.local.key
+      - dev.localhost.crt
+      - dev.localhost.key
 
 secrets:
-  dev.local.crt:
+  dev.localhost.crt:
     external: true
-  dev.local.key:
+  dev.localhost.key:
     external: true

@@ -26,20 +26,20 @@ podman-compose run --rm -p 127.0.0.1:3000:3000 chisel-client client http://chise
 
 可透過 [mkcert](https://github.com/FiloSottile/mkcert) 建立本機開發用的 TLS 憑證
 
-以網域名稱 `*.dev.local` 為例
+以網域名稱 `*.dev.localhost` 為例
 
 ```sh
 # 安裝本機開發用的憑證簽發證書
 mkcert -install
 
 # 產生伺服器 TLS 憑證
-mkcert -cert-file ./cert.pem -key-file ./key.pem '*.dev.local' localhost
+mkcert -cert-file ./cert.pem -key-file ./key.pem '*.dev.localhost' localhost
 # 產生用戶端 TLS 憑證
 mkcert -client -cert-file ./client-cert.pem -key-file ./client-key.pem 'client'
 
 # 產生 Podman secrets
-podman secret create --replace dev.local.key ./key.pem
-podman secret create --replace dev.local.crt ./cert.pem
+podman secret create --replace dev.localhost.key ./key.pem
+podman secret create --replace dev.localhost.crt ./cert.pem
 podman secret create --replace client.key ./client-key.pem
 podman secret create --replace client.crt ./client-cert.pem
 
@@ -50,5 +50,5 @@ podman-compose -f compose.yml -f compose.tls.yml up -d
 podman-compose -f compose.yml -f compose.tls.yml run --rm chisel-client client \
   --tls-key=/run/secrets/client.key \
   --tls-cert=/run/secrets/client.crt \
-  https://tunnel.dev.local:8443 3000:whoami:2001
+  https://tunnel.dev.localhost:8443 3000:whoami:2001
 ```

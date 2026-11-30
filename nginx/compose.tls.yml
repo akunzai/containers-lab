@@ -5,9 +5,9 @@ services:
       - ./templates:/etc/nginx/templates:ro
       - ./snippets:/etc/nginx/snippets:ro
     environment:
-      NGINX_HOST: www.dev.local
-      NGINX_SSL_CERT: /run/secrets/dev.local.crt
-      NGINX_SSL_KEY: /run/secrets/dev.local.key
+      NGINX_HOST: www.dev.localhost
+      NGINX_SSL_CERT: /run/secrets/dev.localhost.crt
+      NGINX_SSL_KEY: /run/secrets/dev.localhost.key
     ports:
       - "127.0.0.1:8443:8443"
     healthcheck:
@@ -17,11 +17,11 @@ services:
       retries: 3
       start_period: 10s
     secrets:
-      - dev.local.crt
-      - dev.local.key
+      - dev.localhost.crt
+      - dev.localhost.key
 
 secrets:
-  dev.local.crt:
+  dev.localhost.crt:
     external: true
-  dev.local.key:
+  dev.localhost.key:
     external: true

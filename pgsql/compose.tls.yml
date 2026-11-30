@@ -1,13 +1,13 @@
 services:
   # https://www.postgresql.org/docs/current/ssl-tcp.html
   postgres:
-    command: -c ssl=on -c ssl_cert_file=/run/secrets/dev.local.crt -c ssl_key_file=/run/secrets/dev.local.key
+    command: -c ssl=on -c ssl_cert_file=/run/secrets/dev.localhost.crt -c ssl_key_file=/run/secrets/dev.localhost.key
     secrets:
-      - dev.local.crt
-      - dev.local.key
+      - dev.localhost.crt
+      - dev.localhost.key
 
 secrets:
-  dev.local.crt:
+  dev.localhost.crt:
     external: true
-  dev.local.key:
+  dev.localhost.key:
     external: true
