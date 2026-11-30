@@ -29,7 +29,7 @@ podman-compose -f compose.yml -f compose.admin.yml up -d
 
 ## [啟用 TLS 加密連線](https://github.com/osixia/docker-openldap?tab=readme-ov-file#use-your-own-certificate)
 
-可透過 [mkcert](https://github.com/FiloSottile/mkcert) 建立本機開發用的 TLS 憑證
+可透過 [mkcert](https://github.com/FiloSottile/mkcert) 建立本機開發用的 TLS 憑證（完整說明與 macOS 免 `sudo` 信任方式見 [本機 TLS 憑證指南](../docs/mkcert.md)）
 
 以網域名稱 `ldap.dev.localhost` 為例
 

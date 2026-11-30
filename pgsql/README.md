@@ -22,7 +22,7 @@ podman-compose -f compose.yml -f compose.dbgate.yml up -d
 
 ### 建立本機開發用的 TLS 憑證
 
-可透過 [mkcert](https://github.com/FiloSottile/mkcert) 建立本機開發用的 TLS 憑證
+可透過 [mkcert](https://github.com/FiloSottile/mkcert) 建立本機開發用的 TLS 憑證（完整說明與 macOS 免 `sudo` 信任方式見 [本機 TLS 憑證指南](../docs/mkcert.md)）
 
 以網域名稱 `*.dev.localhost` 為例
 
