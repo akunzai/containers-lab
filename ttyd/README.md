@@ -24,7 +24,7 @@ npx open-cli http://localhost:7681
 
 建立本機開發用的 TLS 憑證
 
-可透過 [mkcert](https://github.com/FiloSottile/mkcert) 建立本機開發用的 TLS 憑證
+可透過 [mkcert](https://github.com/FiloSottile/mkcert) 建立本機開發用的 TLS 憑證（完整說明與 macOS 免 `sudo` 信任方式見 [本機 TLS 憑證指南](../docs/mkcert.md)）
 
 以網域名稱 `tty.dev.localhost` 為例
 

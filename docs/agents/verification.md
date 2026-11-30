@@ -51,7 +51,7 @@ Run once, by a person. The start command fails until they are done.
 
 - [ ] Install [mise](https://mise.jdx.dev/) and run `mise install` (provides `podman-compose`, `mkcert` and the lint tools)
 - [ ] Install Podman (default runtime) or Docker / OrbStack (for labs that explicitly specify Docker or require a Docker daemon/socket); mise does not manage these container engines here
-- [ ] Run `mkcert -install` and generate certificates, for labs that serve TLS (see the lab's `README.md`)
+- [ ] Trust the local `mkcert` CA and generate certificates, for labs that serve TLS (see [docs/mkcert.md](../mkcert.md) for standard and no-`sudo` macOS login-keychain steps)
 
 ## Ports
 
