@@ -11,5 +11,5 @@
 docker compose up -d
 
 # 透過 dig 測試解析 /etc/hosts 中的主機名稱
-dig www.dev.local @localhost
+dig www.dev.localhost @localhost
 ```

@@ -36,14 +36,14 @@ podman-compose exec redis2 redis-cli replicaof no one
 
 可透過 [mkcert](https://github.com/FiloSottile/mkcert) 建立本機開發用的 TLS 憑證
 
-以網域名稱 `*.dev.local` 為例
+以網域名稱 `*.dev.localhost` 為例
 
 ```sh
 # 安裝本機開發用的憑證簽發證書
 mkcert -install
 
 # 產生 TLS 憑證
-mkcert -cert-file ./cert.pem -key-file ./key.pem '*.dev.local' localhost
+mkcert -cert-file ./cert.pem -key-file ./key.pem '*.dev.localhost' localhost
 
 # 產生 Podman secrets
 podman secret create --replace server.key ./key.pem

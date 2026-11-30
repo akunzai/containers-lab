@@ -5,11 +5,11 @@ services:
     ports:
       - 127.0.0.1:8443:8443
     secrets:
-      - dev.local.crt
-      - dev.local.key
+      - dev.localhost.crt
+      - dev.localhost.key
 
 secrets:
-  dev.local.crt:
+  dev.localhost.crt:
     external: true
-  dev.local.key:
+  dev.localhost.key:
     external: true

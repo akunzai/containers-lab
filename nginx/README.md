@@ -19,18 +19,18 @@ npx open-cli http://localhost:8080
 
 可透過 [mkcert](https://github.com/FiloSottile/mkcert) 建立本機開發用的 TLS 憑證
 
-以網域名稱 `www.dev.local` 為例
+以網域名稱 `www.dev.localhost` 為例
 
 ```sh
 # 安裝本機開發用的憑證簽發證書
 mkcert -install
 
 # 產生 TLS 憑證
-mkcert -cert-file ./cert.pem -key-file ./key.pem '*.dev.local' localhost
+mkcert -cert-file ./cert.pem -key-file ./key.pem '*.dev.localhost' localhost
 
 # 產生 Podman secrets
-podman secret create --replace dev.local.key ./key.pem
-podman secret create --replace dev.local.crt ./cert.pem
+podman secret create --replace dev.localhost.key ./key.pem
+podman secret create --replace dev.localhost.crt ./cert.pem
 
 # 產生用於 Diffie–Hellman 演算法的密鑰
 openssl dhparam -out ./dhparam.pem 2048
@@ -39,5 +39,5 @@ openssl dhparam -out ./dhparam.pem 2048
 podman-compose -f compose.yml -f compose.tls.yml up -d
 
 # 確認已正確啟用
-curl -v 'https://www.dev.local:8443'
+curl -v 'https://www.dev.localhost:8443'
 ```
