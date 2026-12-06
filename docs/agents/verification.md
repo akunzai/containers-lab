@@ -45,6 +45,10 @@ Tools are pinned in `mise.toml`; run `mise install` once. The tasks mirror CI
 | --- | --- |
 | Gate: Markdown, Dockerfile and shell lint | `mise run lint` |
 
+**A flaky test gets its cause fixed.** A sleep, a retry until green, or a
+skip only hides it. Where the cause cannot be found, delete the test and say
+why in the request, so the gap is on the record rather than in the suite.
+
 ## Human prerequisites
 
 Run once, by a person. The start command fails until they are done.
