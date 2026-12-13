@@ -12,6 +12,10 @@ services:
       - --entrypoints.websecure.http.tls=true
       - --providers.docker=true
       - --providers.docker.exposedByDefault=false
+      # Uncomment to restrict Traefik to containers in this Compose project
+      # when running alongside other stacks on the same container engine.
+      # https://doc.traefik.io/traefik/providers/docker/#constraints
+      # - --providers.docker.constraints=Label(`com.docker.compose.project`,`${COMPOSE_PROJECT_NAME}`)
       - --providers.file.filename=/etc/traefik/dynamic_conf.yml
       - --providers.file.watch=true
     ports:
